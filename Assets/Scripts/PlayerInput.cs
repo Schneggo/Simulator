@@ -1,13 +1,17 @@
+using System;
 using UnityEngine;
 
 public class PlayerInput : MonoBehaviour
 {
+    public event EventHandler<EventArgs> OnInteractPerformed;
+    
     private PlayerInputActions inputActions;
 
     private void Awake()
     {
         inputActions = new PlayerInputActions();
         EnablePlayer();
+        SubscribeToEvents();
     }
     
     public void EnablePlayer()
@@ -35,5 +39,15 @@ public class PlayerInput : MonoBehaviour
     {
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
+    }
+
+    private void SubscribeToEvents()
+    {
+        inputActions.Player.Interact.performed += Interact_performed; ;
+    }
+
+    private void Interact_performed(UnityEngine.InputSystem.InputAction.CallbackContext obj)
+    {
+        OnInteractPerformed?.Invoke(this, EventArgs.Empty);
     }
 }
