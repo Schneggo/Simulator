@@ -1,5 +1,6 @@
 using Infrastructure.UI;
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace Infrastructure.Interaction
@@ -11,7 +12,7 @@ namespace Infrastructure.Interaction
 
         [SerializeField] private Camera cam;
 
-        [SerializeField] private float interactDistance = 3f;
+        [SerializeField] private float interactDistance = 2f;
 
         [SerializeField] private LayerMask interactableLayer;
 
@@ -33,23 +34,53 @@ namespace Infrastructure.Interaction
 
         private void FixedUpdate()
         {
-            CheckForInteraction();
+            lastInteractable = CheckForInteraction();
         }
 
-        private void CheckForInteraction()
+        public IInteractable CheckForInteraction()
         {
-            RaycastHit hit;
+            var interactableList = new List<IInteractable>();
 
-            if (Physics.Raycast(cam.transform.position, cam.transform.TransformDirection(Vector3.forward), out hit, interactDistance, interactableLayer))
+            var colliders = Physics.OverlapSphere(transform.position, interactDistance, interactableLayer);
+            
+            foreach (var collider in colliders)
             {
-                lastInteractable = hit.collider.gameObject.GetComponent<IInteractable>();
-                lastInteractable?.ShowInteractUI(playerUI);
+                if(collider.TryGetComponent<IInteractable>(out var interactable))
+                {
+                    interactableList.Add(interactable);
+                }        
             }
-            else
+
+            return GetClosestInteractor(interactableList);
+        }
+
+        private IInteractable GetClosestInteractor(List<IInteractable> interactableList)
+        { 
+            IInteractable closestInteractable = null;
+
+            foreach(var item in interactableList)
             {
-                lastInteractable?.HideInteractUI(playerUI);
-                lastInteractable = null;
+                if(closestInteractable == null)
+                {
+                    closestInteractable = item;
+                }
+                else
+                {
+                    if (Vector3.Distance(transform.position, item.GetTransform().position) < Vector3.Distance(transform.position, closestInteractable.GetTransform().position))
+                    {
+                        closestInteractable = item;
+                    }
+                }
             }
+
+            return closestInteractable;
+        }
+
+
+        private void OnDrawGizmos()
+        {
+            Gizmos.color = Color.red;
+            Gizmos.DrawWireSphere(transform.position, interactDistance);
         }
     }
 }

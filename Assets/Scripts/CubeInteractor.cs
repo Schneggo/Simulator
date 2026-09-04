@@ -8,20 +8,13 @@ namespace Assets.Scripts
     {
         [SerializeField] private string interactableText = "[F] Interact";
 
-
-        public void ShowInteractUI(PlayerUI playerUI)
-        {
-            playerUI.ShowInteractionUI(interactableText);
-        }
-
-        public void HideInteractUI(PlayerUI playerUI)
-        {
-            playerUI.HideInteractionUI();
-        }
+        public string InteractionText { get => interactableText; set => interactableText = value; }
 
         public void Interact()
         {
             Debug.Log("Interacted with cube!");
         }
+
+        public Transform GetTransform() => transform;
     }
 }

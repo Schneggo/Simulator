@@ -1,4 +1,5 @@
-﻿using TMPro;
+﻿using Infrastructure.Interaction;
+using TMPro;
 using UnityEngine;
 
 namespace Infrastructure.UI
@@ -7,6 +8,27 @@ namespace Infrastructure.UI
     {
         [SerializeField] private TMP_Text interactionText;
         [SerializeField] private GameObject interactionUI;
+
+        private Interactor interactor;
+
+        private void Awake()
+        {
+            interactor = GetComponent<Interactor>();
+        }
+
+        private void Update()
+        {
+            var interactable = interactor.CheckForInteraction();
+            
+            if(interactable != null)
+            {
+                ShowInteractionUI(interactable.InteractionText);
+            }
+            else
+            {
+                HideInteractionUI();
+            }
+        }
 
         public void ShowInteractionUI(string interactableName)
         {
