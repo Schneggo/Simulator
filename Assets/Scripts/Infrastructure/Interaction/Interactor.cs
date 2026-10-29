@@ -25,11 +25,23 @@ namespace Infrastructure.Interaction
             playerUI = GetComponent<PlayerUI>();
 
             input.OnInteractPerformed += InteractPerformed;
+            input.OnInteractHold += InteractHold;
+            input.OnInteractCanceled += InteractCanceled;
+        }
+
+        private void InteractCanceled(object sender, EventArgs e)
+        {
+            lastInteractable?.InteractHoldCancel();
         }
 
         private void InteractPerformed(object sender, EventArgs e)
         {
             lastInteractable?.Interact();
+        }
+
+        private void InteractHold(object sender, EventArgs e)
+        {
+            lastInteractable?.InteractHold();
         }
 
         private void FixedUpdate()

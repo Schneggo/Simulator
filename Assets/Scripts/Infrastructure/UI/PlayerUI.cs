@@ -1,6 +1,7 @@
 ﻿using Infrastructure.Interaction;
 using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 namespace Infrastructure.UI
 {
@@ -8,6 +9,9 @@ namespace Infrastructure.UI
     {
         [SerializeField] private TMP_Text interactionText;
         [SerializeField] private GameObject interactionUI;
+
+        [SerializeField] private Image holdInteractionImage;
+        [SerializeField] private GameObject holdInteractionUI;
 
         private Interactor interactor;
 
@@ -22,7 +26,10 @@ namespace Infrastructure.UI
             
             if(interactable != null)
             {
-                ShowInteractionUI(interactable.InteractionText);
+                ShowInteractionUI(interactable.InteractionText, interactable.InteractableType);
+                var progress = GetInteractableProgress(interactable);
+
+                holdInteractionImage.fillAmount = progress;
             }
             else
             {
@@ -30,16 +37,31 @@ namespace Infrastructure.UI
             }
         }
 
-        public void ShowInteractionUI(string interactableName)
+        public void ShowInteractionUI(string interactableName, InteractableType interactableType)
         {
-            interactionText.text = interactableName;
-            interactionUI.SetActive(true);
+            if(interactableType == InteractableType.Hold)
+            {
+                holdInteractionUI.SetActive(true);
+            }
+            else
+            {
+                interactionText.text = interactableName;
+                interactionUI.SetActive(true);
+            }
+
         }
 
         public void HideInteractionUI()
         {
             interactionText.text = string.Empty;
             interactionUI.SetActive(false);
+            holdInteractionUI.SetActive(false);
+            holdInteractionImage.fillAmount = 0f;
+        }
+
+        private float GetInteractableProgress(IInteractable interactable)
+        {
+            return interactable?.GetInteractProgress() ?? 0f;
         }
     }
 }

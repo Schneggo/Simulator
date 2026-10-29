@@ -1,10 +1,15 @@
 using System;
 using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.Interactions;
 
 public class PlayerInput : MonoBehaviour
 {
     public event EventHandler<EventArgs> OnInteractPerformed;
-    
+    public event EventHandler<EventArgs> OnInteractHold;
+    public event EventHandler<EventArgs> OnInteractStarted;
+    public event EventHandler<EventArgs> OnInteractCanceled;
+
     private PlayerInputActions inputActions;
 
     private void Awake()
@@ -43,11 +48,33 @@ public class PlayerInput : MonoBehaviour
 
     private void SubscribeToEvents()
     {
-        inputActions.Player.Interact.performed += Interact_performed; ;
+        inputActions.Player.Interact.performed += Interact_performed;
+        inputActions.Player.Interact.started += Interact_Started;
+        inputActions.Player.Interact.canceled += Interact_Canceled;
+    }
+
+    private void Interact_Canceled(InputAction.CallbackContext context)
+    {
+        OnInteractCanceled?.Invoke(this, EventArgs.Empty);
+    }
+
+    private void Interact_Started(UnityEngine.InputSystem.InputAction.CallbackContext obj)
+    {
+        OnInteractStarted?.Invoke(this, EventArgs.Empty);
     }
 
     private void Interact_performed(UnityEngine.InputSystem.InputAction.CallbackContext obj)
     {
-        OnInteractPerformed?.Invoke(this, EventArgs.Empty);
+        if(obj.interaction is HoldInteraction)
+        {
+            OnInteractHold?.Invoke(this, EventArgs.Empty);
+            Debug.Log("Hold interaction performed");
+        }
+        else
+        {
+            OnInteractPerformed?.Invoke(this, EventArgs.Empty);
+            Debug.Log("Tap interaction performed");
+        }
+
     }
 }
