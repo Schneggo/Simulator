@@ -9,6 +9,7 @@ public class PlayerInput : MonoBehaviour
     public event EventHandler<EventArgs> OnInteractHold;
     public event EventHandler<EventArgs> OnInteractStarted;
     public event EventHandler<EventArgs> OnInteractCanceled;
+    public event EventHandler<EventArgs> OnInventoryPerformed;
 
     private PlayerInputActions inputActions;
 
@@ -51,6 +52,7 @@ public class PlayerInput : MonoBehaviour
         inputActions.Player.Interact.performed += Interact_performed;
         inputActions.Player.Interact.started += Interact_Started;
         inputActions.Player.Interact.canceled += Interact_Canceled;
+        inputActions.Player.Inventory.performed += Inventory_performed;
     }
 
     private void Interact_Canceled(InputAction.CallbackContext context)
@@ -76,5 +78,10 @@ public class PlayerInput : MonoBehaviour
             Debug.Log("Tap interaction performed");
         }
 
+    }
+
+    private void Inventory_performed(UnityEngine.InputSystem.InputAction.CallbackContext obj)
+    {
+        OnInventoryPerformed?.Invoke(this, EventArgs.Empty);
     }
 }

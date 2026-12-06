@@ -12,7 +12,16 @@ public class Timer : MonoBehaviour
     [SerializeField] private float duration;
     [SerializeField] private bool isRunning;
     [SerializeField] private float currentTime; 
-        
+    
+    public float Duration
+    {
+        get => duration;
+        set
+        {
+            duration = value;
+        }
+    }
+
     public float Progress => Mathf.Clamp01(currentTime / duration);
 
     private void Awake()

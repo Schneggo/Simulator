@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f1fe7c48e4bf4d642800557868c02c8f, type: 3}
+  m_Name: Plant
+  m_EditorClassIdentifier: Assembly-CSharp::PlantSO
+  Name: TestPlant
+  PlantType: 
+  GrowTime: 30
+  ItemDrops: []
+  Stages:
+  - Name: 1
+    StartsAt: 0.25
+    Prefab: {fileID: 6215926424834954589, guid: f1aff68fdb3a27645942ed7432bc90c9, type: 3}
+  - Name: 2
+    StartsAt: 0.5
+    Prefab: {fileID: 7190182886628757734, guid: 9200aa9651988dd479c7aae6a25dab9e, type: 3}
+  - Name: 3
+    StartsAt: 0.75
+    Prefab: {fileID: 3743594871437772036, guid: 62480b77b8cf2224183a66d4bd18389b, type: 3}
+  - Name: 4
+    StartsAt: 1
+    Prefab: {fileID: 7314606573234683679, guid: 17d819d561780c84e9cd42e4b2dd2c07, type: 3}

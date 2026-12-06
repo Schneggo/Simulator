@@ -88,7 +88,6 @@ namespace Infrastructure.Interaction
             return closestInteractable;
         }
 
-
         private void OnDrawGizmos()
         {
             Gizmos.color = Color.red;

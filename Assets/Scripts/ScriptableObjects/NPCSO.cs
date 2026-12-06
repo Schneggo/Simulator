@@ -22,4 +22,8 @@ public class NPCSO : ScriptableObject
     [BoxGroup("Items")]
     [SerializeReference]
     public List<ItemSO> Dislikes = new List<ItemSO>();
+
+    [BoxGroup("Items")]
+    [SerializeReference]
+    public List<ItemSO> Inventory = new List<ItemSO>();
 }
