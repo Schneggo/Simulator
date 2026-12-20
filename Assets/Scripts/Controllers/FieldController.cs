@@ -103,12 +103,12 @@ public class FieldController : MonoBehaviour, IInteractable
         Debug.Log(currentState.GetType().ToString());
     }
 
-    public void Interact()
+    public void Interact(InteractionContext context)
     {
         currentState?.Interact();
     }
 
-    public void InteractHold()
+    public void InteractHold(InteractionContext context)
     {
         currentState?.InteractHold();
     }

@@ -11,13 +11,13 @@ public class TapInteractable : MonoBehaviour, IInteractable
 
     public Transform GetTransform() => transform;
 
-    public virtual void Interact()
+    public virtual void Interact(InteractionContext context)
     {
 
     }
 
     // Tap interactables don't care about holding, so these are no-ops.
-    public virtual void InteractHold()
+    public virtual void InteractHold(InteractionContext context)
     {
     }
 

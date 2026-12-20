@@ -19,12 +19,12 @@ namespace Infrastructure.NPC
             interactionText = $"[F] Talk to {npcSO.FirstName} {npcSO.LastName}";
         }
 
-        public void Interact()
+        public void Interact(InteractionContext context)
         {
             Debug.Log("Hello");
         }
 
-        public void InteractHold()
+        public void InteractHold(InteractionContext context)
         {
             
         }

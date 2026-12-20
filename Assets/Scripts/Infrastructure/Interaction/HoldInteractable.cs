@@ -20,20 +20,21 @@ public class HoldInteractable : MonoBehaviour, IInteractable
     {
         timer = GetComponent<Timer>();
         timer.OnTimerCompleted += Timer_OnTimerCompleted;
+        
+
     }
 
     private void Timer_OnTimerCompleted(object sender, System.EventArgs e)
     {
         Debug.Log("Holding completed");
-        Interact();
     }
 
-    public virtual void Interact()
+    public virtual void Interact(InteractionContext context)
     {
 
     }
 
-    public virtual void InteractHold()
+    public virtual void InteractHold(InteractionContext context)
     {
         timer.StartTimer();
         Debug.Log("Timer started");

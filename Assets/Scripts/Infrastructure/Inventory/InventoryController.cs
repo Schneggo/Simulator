@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 public class InventoryController : MonoBehaviour
@@ -28,13 +29,11 @@ public class InventoryController : MonoBehaviour
     {
         if(!isOpen)
         {
-            inventoryUI.SetActive(true);
-            isOpen = true;
+            EnableInventory();
         }
         else
         {
-            inventoryUI.SetActive(false);
-            isOpen = false;
+            DisableInventory();
         }
     }
 
@@ -42,18 +41,66 @@ public class InventoryController : MonoBehaviour
     { 
         for(int i = 0; i < backpackSpace; i++)
         {
-            var slot = Instantiate(uiSlotPrefab, uiSlotTransform);
-            inventorySlots.Add(slot.GetComponent<InventorySlot>());
+            var gameObject = Instantiate(uiSlotPrefab, uiSlotTransform);
+            var slot = gameObject.GetComponent<InventorySlot>();
+            slot.Init(this);
+
+            inventorySlots.Add(slot);
         }
     }
 
-    public void AddItem(ItemSO item)
+    public void AddItem(ItemSO item, int quantity)
     {
+        var firstSlot = inventorySlots.FirstOrDefault(w => w.Item == item);
+        
+        if(firstSlot == null)
+        {
+            var slot = inventorySlots.FirstOrDefault(w => w.Item == null);
+            slot.AddItem(item, quantity);
+        }
+        else
+        {
+            firstSlot.AddItem(item, quantity);
+        }
 
+    }
+
+    public void MoveItem(InventorySlot from, InventorySlot to)
+    {
+        if(to.IsSameItem(from.Item))
+        {
+            var rest = to.AddItem(from.Item, from.Quantity);
+            from.Set(from.Item, rest);
+        }
+        else
+        {
+            var tempItem = to.Item;
+            var tempQty = to.Quantity;
+            to.Set(from.Item, from.Quantity);
+            from.Set(tempItem, tempQty);
+        }
     }
 
     public void RemoveItem(ItemSO item)
     {
 
+    }
+
+    private void EnableInventory()
+    {
+        inventoryUI.SetActive(true);
+        isOpen = true;
+        Cursor.lockState = CursorLockMode.None;
+        Cursor.visible = true;
+        input.DisableCamera();
+    }
+
+    private void DisableInventory()
+    {
+        inventoryUI.SetActive(false);
+        isOpen = false;
+        Cursor.lockState = CursorLockMode.Locked;
+        Cursor.visible = false;
+        input.EnableCamera();
     }
 }

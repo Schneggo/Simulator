@@ -66,6 +66,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::InventorySlotUI
   itemImage: {fileID: 3684850343409759802}
   itemQuantityText: {fileID: 1980037184204768526}
+  itemQuantityTextHolder: {fileID: 8176317358905848589}
 --- !u!1 &3443411159182925896
 GameObject:
   m_ObjectHideFlags: 0

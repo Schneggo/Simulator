@@ -84,4 +84,14 @@ public class PlayerInput : MonoBehaviour
     {
         OnInventoryPerformed?.Invoke(this, EventArgs.Empty);
     }
+
+    public void EnableCamera()
+    {
+        inputActions.Player.Mouse.Enable();
+    }
+
+    public void DisableCamera()
+    {
+        inputActions.Player.Mouse.Disable();
+    }
 }

@@ -18,11 +18,14 @@ namespace Infrastructure.Interaction
 
         private IInteractable lastInteractable;
 
+        private InteractionContext context;
 
         private void Start()
         {
             input = GetComponent<PlayerInput>();
             playerUI = GetComponent<PlayerUI>();
+
+            context = new InteractionContext(transform, GetComponent<InventoryController>());
 
             input.OnInteractPerformed += InteractPerformed;
             input.OnInteractHold += InteractHold;
@@ -36,12 +39,12 @@ namespace Infrastructure.Interaction
 
         private void InteractPerformed(object sender, EventArgs e)
         {
-            lastInteractable?.Interact();
+            lastInteractable?.Interact(context);
         }
 
         private void InteractHold(object sender, EventArgs e)
         {
-            lastInteractable?.InteractHold();
+            lastInteractable?.InteractHold(context);
         }
 
         private void FixedUpdate()

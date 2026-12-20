@@ -7,7 +7,6 @@ using UnityEngine.UI;
 [CreateAssetMenu(fileName = "Item", menuName = "Scriptable Objects/Item")]
 public class ItemSO : ScriptableObject
 {
-
     [PreviewField(50, ObjectFieldAlignment.Left)]
     public Sprite Sprite;
     public string Name;

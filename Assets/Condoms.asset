@@ -10,9 +10,9 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: e573f0e0216a05c40a33f69edc0e318c, type: 3}
-  m_Name: Item
+  m_Name: Condoms
   m_EditorClassIdentifier: Assembly-CSharp::ItemSO
-  Icon: {fileID: 21300000, guid: d57638bf32bebcf439021089df558b79, type: 3}
+  Sprite: {fileID: 21300000, guid: d57638bf32bebcf439021089df558b79, type: 3}
   Name: Condoms
   Value: 20
   BuybackValueRate: 0.75

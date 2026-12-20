@@ -9,45 +9,35 @@ public class InventorySlotUI : MonoBehaviour
     [SerializeField] private Image itemImage;
     [SerializeField] private TMP_Text itemQuantityText;
 
+    [SerializeField] private GameObject itemQuantityTextHolder;
+
     private void Start()
     {
         inventorySlot = GetComponent<InventorySlot>();
-        inventorySlot.QuantityChanged += InventorySlot_QuantityChanged;
-        inventorySlot.ItemChanged += InventorySlot_ItemChanged;
+        inventorySlot.SlotChanged += InventorySlot_SlotChanged;
 
         SetActive(IsItemSet);
     }
 
-    private void InventorySlot_ItemChanged(object sender, System.EventArgs e)
+    private void InventorySlot_SlotChanged(object sender, System.EventArgs e)
     {
-        if(IsItemSet)
+        if (IsItemSet)
         {
             itemImage.sprite = inventorySlot.Item.Sprite;
+            itemQuantityText.text = GetQuantityString(inventorySlot.Quantity);
         }
         else
         {
             itemImage.sprite = null;
+            itemQuantityText.text = string.Empty;
         }
 
         SetActive(IsItemSet);
     }
 
-    private void InventorySlot_QuantityChanged(object sender, System.EventArgs e)
-    {
-        if (IsItemSet)
-        {
-            itemQuantityText.text = GetQuantityString(inventorySlot.Quantuty);
-        }
-        else
-        {
-            itemQuantityText.text = string.Empty;
-        }
-    }
-
     public void OnDestroy()
     {
-        inventorySlot.QuantityChanged -= InventorySlot_QuantityChanged;
-        inventorySlot.ItemChanged -= InventorySlot_ItemChanged;
+        inventorySlot.SlotChanged -= InventorySlot_SlotChanged;
     }
 
     private string GetQuantityString(int quantity)
@@ -60,6 +50,6 @@ public class InventorySlotUI : MonoBehaviour
     private void SetActive(bool state)
     {
         itemImage.gameObject.SetActive(state);
-        itemQuantityText.gameObject.SetActive(state);
+        itemQuantityTextHolder.SetActive(state);
     }
 }

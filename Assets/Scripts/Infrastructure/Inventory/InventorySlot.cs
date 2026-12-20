@@ -1,12 +1,20 @@
 using System;
 using TMPro;
+using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.UIElements;
 
-public class InventorySlot : MonoBehaviour
+public class InventorySlot : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHandler, IDropHandler 
 {
-    public event EventHandler<EventArgs> ItemChanged;
-    public event EventHandler<EventArgs> QuantityChanged;
+    public event EventHandler<EventArgs> SlotChanged;
+
+    private InventoryController controller;
+
+    public void Init(InventoryController controller)
+    {
+        this.controller = controller;
+    }
 
     [SerializeField] private ItemSO item;
     [SerializeField] private int quantity;
@@ -15,13 +23,13 @@ public class InventorySlot : MonoBehaviour
 
     public bool IsEmpty => item == null;
 
-    public int Quantuty => quantity;
+    public int Quantity => quantity;
 
     public bool IsSameItem(ItemSO newItem) => item == newItem;
 
     public int AddItem(ItemSO itemToAdd, int quantityToAdd)
     {
-        if (quantity <= 0)
+        if (quantityToAdd <= 0)
             return 0;
 
         if(IsEmpty)
@@ -39,6 +47,13 @@ public class InventorySlot : MonoBehaviour
         }
     }
 
+    public void Set(ItemSO newItem, int quantity)
+    {
+        item = quantity > 0 ? newItem : null;
+        quantity = item == null ? 0 : quantity;
+        SlotChanged?.Invoke(this, EventArgs.Empty);
+    }
+
     public void RemoveItem(ItemSO itemToRemove, int quantity)
     {
 
@@ -47,7 +62,7 @@ public class InventorySlot : MonoBehaviour
     private int ProcessNewItem(ItemSO itemToAdd, int quantityToAdd)
     {
         item = itemToAdd;
-        ItemChanged?.Invoke(this, EventArgs.Empty);
+        SlotChanged?.Invoke(this, EventArgs.Empty);
 
         return ProcessAddQuantity(itemToAdd, quantityToAdd);
     }
@@ -61,14 +76,43 @@ public class InventorySlot : MonoBehaviour
             var diff = newQuantity - itemSO.MaxStackAmount;
 
             quantity = itemSO.MaxStackAmount;
-            QuantityChanged?.Invoke(this, EventArgs.Empty);
+            SlotChanged?.Invoke(this, EventArgs.Empty);
             return diff;
         }
         else
         {
             quantity = newQuantity;
-            QuantityChanged?.Invoke(this, EventArgs.Empty);
+            SlotChanged?.Invoke(this, EventArgs.Empty);
             return 0;
         }
+    }
+
+    public void OnBeginDrag(PointerEventData eventData)
+    {
+        if (IsEmpty)
+            return;
+
+        DragGhost.Instance.Show(item.Sprite, eventData.position);
+    }
+
+    public void OnDrag(PointerEventData eventData)
+    {
+        if (!IsEmpty)
+            DragGhost.Instance.Move(eventData.position);
+    }
+
+    public void OnEndDrag(PointerEventData eventData)
+    {
+        DragGhost.Instance.Hide();
+    }
+
+    public void OnDrop(PointerEventData eventData)
+    {
+        var source = eventData.pointerDrag ? eventData.pointerDrag.GetComponent<InventorySlot>() : null;
+
+        if (source == null || source == this || source.IsEmpty)
+            return;
+
+        controller.MoveItem(source, this);
     }
 }
