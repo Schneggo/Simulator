@@ -8,12 +8,14 @@ public class InventoryController : MonoBehaviour
 
     [SerializeField] private GameObject inventoryUI;
 
-    [SerializeField] private int backpackSpace = 16;
+    [SerializeField] private int backpackSpace = 8;
 
     [SerializeField] private GameObject uiSlotPrefab;
     [SerializeField] private Transform uiSlotTransform;
 
     [SerializeField] private List<InventorySlot> inventorySlots = new List<InventorySlot>();
+
+    [SerializeField] private List<WeaponSlot> weaponSlot = new List<WeaponSlot>();
 
     private bool isOpen;
 
@@ -23,6 +25,7 @@ public class InventoryController : MonoBehaviour
         input.OnInventoryPerformed += OnInventoryPerformed;
 
         CreateSlots();
+        DisableInventory();
     }
 
     private void OnInventoryPerformed(object sender, System.EventArgs e)
@@ -47,6 +50,13 @@ public class InventoryController : MonoBehaviour
 
             inventorySlots.Add(slot);
         }
+
+        foreach(var slot in weaponSlot)
+        {
+            slot.Init(this);
+        }
+
+        inventorySlots.AddRange(weaponSlot);
     }
 
     public void AddItem(ItemSO item, int quantity)
@@ -65,9 +75,12 @@ public class InventoryController : MonoBehaviour
 
     }
 
-    public void MoveItem(InventorySlot from, InventorySlot to)
+    public void MoveItem(IInventorySlot from, IInventorySlot to)
     {
-        if(to.IsSameItem(from.Item))
+        if (!to.CanAccept(from.Item) || !from.CanAccept(to.Item))
+            return;
+            
+        if (to.IsSameItem(from.Item))
         {
             var rest = to.AddItem(from.Item, from.Quantity);
             from.Set(from.Item, rest);

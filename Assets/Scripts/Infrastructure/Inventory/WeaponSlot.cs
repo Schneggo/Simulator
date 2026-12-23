@@ -1,12 +1,13 @@
 using System;
 using UnityEngine;
+using UnityEngine.EventSystems;
 
-public class WeaponSlot : MonoBehaviour
+public class WeaponSlot : InventorySlot
 {
-    public event EventHandler<EventArgs> ItemChanged;
-
     public WeaponSO Weapon;
 
-
-
+    public override bool CanAccept(ItemSO newItem)
+    {
+        return newItem == null || newItem is WeaponSO;
+    }
 }
