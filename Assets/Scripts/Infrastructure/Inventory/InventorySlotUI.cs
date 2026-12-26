@@ -31,7 +31,7 @@ public class InventorySlotUI : MonoBehaviour
             itemImage.sprite = null;
             itemQuantityText.text = string.Empty;
         }
-
+        
         SetActive(IsItemSet);
     }
 

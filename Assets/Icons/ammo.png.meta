@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: 5a7a933dc3adf494d8b3c9eea29c85fd
+guid: a700d527bd2ea63418061712e73fd633
 TextureImporter:
   internalIDToNameTable: []
   externalObjects: {}
@@ -34,7 +34,7 @@ TextureImporter:
   maxTextureSize: 2048
   textureSettings:
     serializedVersion: 2
-    filterMode: 1
+    filterMode: 0
     aniso: 1
     mipBias: 0
     wrapU: 1

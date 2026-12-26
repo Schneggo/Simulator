@@ -11,4 +11,5 @@ public class WeaponSO : ItemSO
     public int DamagePerShot;
     public int ReloadSpeed;
     public int ShotSpeed;
+    public GameObject Prefab;
 }

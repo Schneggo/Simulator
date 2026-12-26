@@ -59,7 +59,6 @@ public class InventorySlot : MonoBehaviour, IInventorySlot
     private int ProcessNewItem(ItemSO itemToAdd, int quantityToAdd)
     {
         item = itemToAdd;
-        SlotChanged?.Invoke(this, EventArgs.Empty);
 
         return ProcessAddQuantity(itemToAdd, quantityToAdd);
     }

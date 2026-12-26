@@ -10,6 +10,10 @@ public class PlayerInput : MonoBehaviour
     public event EventHandler<EventArgs> OnInteractStarted;
     public event EventHandler<EventArgs> OnInteractCanceled;
     public event EventHandler<EventArgs> OnInventoryPerformed;
+    public event EventHandler<EventArgs> OnReloadPerformed;
+    public event EventHandler<EventArgs> OnShootPerformed;
+    public event EventHandler<EventArgs> OnWeaponSlot1Performed;
+    public event EventHandler<EventArgs> OnWeaponSlot2Performed;
 
     private PlayerInputActions inputActions;
 
@@ -53,6 +57,10 @@ public class PlayerInput : MonoBehaviour
         inputActions.Player.Interact.started += Interact_Started;
         inputActions.Player.Interact.canceled += Interact_Canceled;
         inputActions.Player.Inventory.performed += Inventory_performed;
+        inputActions.Player.Shoot.performed += Shoot_performed;
+        inputActions.Player.Reload.performed += Reload_performed;
+        inputActions.Player.WeaponSlot1.performed += WeaponSlot1_performed;
+        inputActions.Player.WeaponSlot2.performed += WeaponSlot2_performed;
     }
 
     private void Interact_Canceled(InputAction.CallbackContext context)
@@ -93,5 +101,25 @@ public class PlayerInput : MonoBehaviour
     public void DisableCamera()
     {
         inputActions.Player.Mouse.Disable();
+    }
+
+    public void Reload_performed(UnityEngine.InputSystem.InputAction.CallbackContext obj)
+    {
+        OnReloadPerformed?.Invoke(this, EventArgs.Empty);
+    }
+
+    public void Shoot_performed(UnityEngine.InputSystem.InputAction.CallbackContext obj)
+    {
+        OnShootPerformed?.Invoke(this, EventArgs.Empty);
+    }
+
+    public void WeaponSlot1_performed(UnityEngine.InputSystem.InputAction.CallbackContext obj)
+    {
+        OnWeaponSlot1Performed?.Invoke(this, EventArgs.Empty);
+    }
+
+    public void WeaponSlot2_performed(UnityEngine.InputSystem.InputAction.CallbackContext obj)
+    {
+        OnWeaponSlot2Performed?.Invoke(this, EventArgs.Empty);
     }
 }
